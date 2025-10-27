@@ -64,3 +64,4 @@ gem "net-pop"
 gem "net-imap"
 gem 'rails_admin'
 gem 'dotenv-rails'
+gem "tailwindcss-rails"

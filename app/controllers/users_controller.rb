@@ -17,6 +17,18 @@ class UsersController < ApplicationController
       render :edit
     end
   end
+  
+  def follow
+    user = User.find(params[:id])
+    current_user.follow(user)
+    redirect_to user, notice: "#{user.name}をフォローしました。"
+  end
+
+  def unfollow
+    user = User.find(params[:id])
+    current_user.unfollow(user)
+    redirect_to user, notice: "#{user.name}のフォローを解除しました。"
+  end
 
   def destroy
     @user.destroy
