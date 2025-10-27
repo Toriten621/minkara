@@ -21,7 +21,7 @@ has_many :followers, through: :passive_relationships, source: :follower
   has_many :group_topics, dependent: :destroy
   has_many :group_comments, dependent: :destroy
   def follow(user)
-    followings << user unless self == user
+    followings << user unless self == user || following?(user)
   end
 
   def unfollow(user)

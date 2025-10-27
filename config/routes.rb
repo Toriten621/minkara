@@ -36,6 +36,8 @@ Rails.application.routes.draw do
     member do
       get :followings
       get :followers
+      post :follow
+      delete :unfollow
     end
   end
 end
